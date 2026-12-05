@@ -8,6 +8,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.assertIsDisplayed
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.nbeck.app.data.Language
 import com.nbeck.app.data.SavedGame
@@ -210,6 +212,15 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h3000dp-mdpi") fun theme_editor_full() {
         runBlocking { app.prefs.updateSettings { it.copy(custom = com.nbeck.app.ui.screens.TeamPresets.first { it.first == "Lakers" }.second) } }
         shot("30_theme_editor_full", realWaitMs = 800) { com.nbeck.app.ui.screens.ThemeEditorScreen({}) }
+    }
+    /** A screen as short as the space left above an open keyboard: the field must stay visible while typing. */
+    @Test @Config(qualifiers = "w393dp-h430dp-xxhdpi") fun typing_short_screen() {
+        seedDaily(someGuesses)
+        shot("31_typing_he", realWaitMs = 1500) { GameScreen(Mode.DAILY, {}, {}) }
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Ja")
+        repeat(10) { Thread.sleep(100); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
+        compose.onRoot().captureRoboImage("build/screenshots/31_typing_he.png")
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).assertIsDisplayed()
     }
     @Test fun home_fr() = shot("23_home_fr", Language.FR, realWaitMs = 1200) { HomeScreen({}, {}, {}, {}, {}, {}) }
     @Test fun settings_fr() = shot("24_settings_fr", Language.FR) { SettingsScreen({}) }

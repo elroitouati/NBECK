@@ -171,8 +171,11 @@ fun GameScreen(mode: Mode, onBack: () -> Unit, onHome: () -> Unit, date: java.ti
                 }
             }
             // The mystery figure stays until the winning row has finished flipping; only then the photo fades in.
-            Header(ui.answer, reveal.value, ui.guessCount, ui.finished && (!ui.endedLive || reveal.value > 0f))
-            Spacer(Modifier.height(Space.s))
+            // While typing, the header steps aside so the guesses, suggestions and the field all fit.
+            if (!imeVisible || ui.finished) {
+                Header(ui.answer, reveal.value, ui.guessCount, ui.finished && (!ui.endedLive || reveal.value > 0f))
+                Spacer(Modifier.height(Space.s))
+            }
             GuessTable(ui, Modifier.weight(1f), onFlip = { mark ->
                 app.feedback.play(Sfx.FLIP)
                 if (mark == Mark.GREEN) app.feedback.tick()
@@ -196,6 +199,7 @@ fun GameScreen(mode: Mode, onBack: () -> Unit, onHome: () -> Unit, date: java.ti
                     suggestions = ui.suggestions,
                     onQuery = vm::onQuery,
                     onPick = vm::guess,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
             }
         }
@@ -352,16 +356,20 @@ internal fun SearchBar(
     suggestions: List<Player>,
     onQuery: (String) -> Unit,
     onPick: (Player) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val c = nb
     val s = LocalStrings.current
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
-    Column(Modifier.fillMaxWidth().background(c.surface1)) {
+    // The field is measured first and always stays on screen, right above the keyboard: the
+    // suggestions only get the height that's left (they used to push the field under the keyboard).
+    Column(modifier.fillMaxWidth().background(c.surface1)) {
         // Suggestions open upward, right above the field and the keyboard.
         AnimatedVisibility(
             visible = query.isNotBlank(),
+            modifier = Modifier.weight(1f, fill = false),
             enter = fadeIn(tween(Motion.press)) + slideInVertically(tween(Motion.small, easing = Motion.easeOut)) { it / 6 },
             exit = fadeOut(tween(Motion.press)),
         ) {
