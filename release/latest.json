@@ -1,17 +1,14 @@
 {
- "versionCode": 24,
- "versionName": "2.5.1",
+ "versionCode": 25,
+ "versionName": "2.5.2",
  "apk": "https://raw.githubusercontent.com/elroitouati/NBECK/HEAD/release/DNBA.apk",
  "notesHe": [
-  "חשוב: הגרסה הזו חתומה במפתח חדש, ולכן אי אפשר לעדכן מתוך האפליקציה – מחק את DNBA והתקן מחדש (הנתונים יתאפסו)",
-  "שדה החיפוש של השחקן תמיד נשאר גלוי מעל המקלדת – רואים מה מקלידים גם כשההצעות פתוחות"
+  "טבלת הדיביז'נים: כשמנחשים את הקבוצה הנכונה, כל שאר הקבוצות מתעמעמות – גם אלה מאותו דיביז'ן – ורק הקבוצה הנכונה נשארת מודגשת"
  ],
  "notesEn": [
-  "Important: this version is signed with a new key, so it can't update in-app – uninstall DNBA and install it again (your data resets)",
-  "The player search field always stays visible above the keyboard – you see what you type even with suggestions open"
+  "Divisions board: once you guess the right team, every other team dims – even in the same division – and only the right team stays lit"
  ],
  "notesFr": [
-  "Important : cette version est signée avec une nouvelle clé, la mise à jour dans l'appli ne marche pas – désinstalle DNBA et réinstalle-la (tes données repartent à zéro)",
-  "Le champ de recherche reste toujours visible au-dessus du clavier – tu vois ce que tu tapes même avec les suggestions ouvertes"
+  "Tableau des divisions : dès que tu trouves la bonne équipe, toutes les autres s'assombrissent – même dans la même division – et seule la bonne reste en évidence"
  ]
 }

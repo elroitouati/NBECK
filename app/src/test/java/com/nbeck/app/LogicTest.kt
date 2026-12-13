@@ -97,11 +97,10 @@ class DivisionBoardTest {
             assertEquals(t.abbr, expect, s[t.espnId])
         }
     }
-    @Test fun greenTeam_highlighted() {
-        val s = states(guess = 2, answer = 2)
-        assertEquals(TeamState.HIGHLIGHT, s[2])
-        assertEquals(TeamState.NORMAL, s[18])
-        assertEquals(TeamState.DIM, s[4])
+    @Test fun greenTeam_onlyItStaysLit() {
+        val s = states(guess = 2, answer = 2) // BOS guessed and right
+        Teams.all.forEach { t -> assertEquals(t.abbr, if (t.espnId == 2) TeamState.HIGHLIGHT else TeamState.DIM, s[t.espnId]) }
+        assertEquals(TeamState.DIM, s[18]) // NYK: same division, still dimmed
     }
 }
 

@@ -28,6 +28,8 @@ object DivisionBoard {
                 Mark.GREEN -> dim += Teams.all.filter { it.division != team.division }.map { it.espnId }
             }
         }
+        // Team found: it's the only one left, so every other team (its own division too) is out.
+        if (highlight.isNotEmpty()) dim += Teams.all.map { it.espnId }.filter { it !in highlight }
         return Teams.all.associate {
             it.espnId to when (it.espnId) {
                 in highlight -> TeamState.HIGHLIGHT

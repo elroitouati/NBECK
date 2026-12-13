@@ -20,6 +20,12 @@ data class Release(
 object Changelog {
     val releases: List<Release> = listOf(
         Release(
+            25, "2.5.2", "2026-12-13",
+            he = listOf("טבלת הדיביז'נים: כשמנחשים את הקבוצה הנכונה, כל שאר הקבוצות מתעמעמות – גם אלה מאותו דיביז'ן – ורק הקבוצה הנכונה נשארת מודגשת"),
+            en = listOf("Divisions board: once you guess the right team, every other team dims – even in the same division – and only the right team stays lit"),
+            fr = listOf("Tableau des divisions : dès que tu trouves la bonne équipe, toutes les autres s'assombrissent – même dans la même division – et seule la bonne reste en évidence"),
+        ),
+        Release(
             24, "2.5.1", "2026-12-13",
             he = listOf(
                 "חשוב: הגרסה הזו חתומה במפתח חדש, ולכן אי אפשר לעדכן מתוך האפליקציה – מחק את DNBA והתקן מחדש (הנתונים יתאפסו)",
