@@ -20,6 +20,21 @@ data class Release(
 object Changelog {
     val releases: List<Release> = listOf(
         Release(
+            24, "2.5.1", "2026-12-13",
+            he = listOf(
+                "חשוב: הגרסה הזו חתומה במפתח חדש, ולכן אי אפשר לעדכן מתוך האפליקציה – מחק את DNBA והתקן מחדש (הנתונים יתאפסו)",
+                "שדה החיפוש של השחקן תמיד נשאר גלוי מעל המקלדת – רואים מה מקלידים גם כשההצעות פתוחות",
+            ),
+            en = listOf(
+                "Important: this version is signed with a new key, so it can't update in-app – uninstall DNBA and install it again (your data resets)",
+                "The player search field always stays visible above the keyboard – you see what you type even with suggestions open",
+            ),
+            fr = listOf(
+                "Important : cette version est signée avec une nouvelle clé, la mise à jour dans l'appli ne marche pas – désinstalle DNBA et réinstalle-la (tes données repartent à zéro)",
+                "Le champ de recherche reste toujours visible au-dessus du clavier – tu vois ce que tu tapes même avec les suggestions ouvertes",
+            ),
+        ),
+        Release(
             23, "2.5.0", "2026-11-19",
             he = listOf(
                 "46 ערכות עיצוב מוכנות: כל 30 קבוצות ה-NBA ועוד 16 רעיונות (ניאון, שקיעה, אוקיינוס, מטריקס, כחול-לבן ועוד)",
