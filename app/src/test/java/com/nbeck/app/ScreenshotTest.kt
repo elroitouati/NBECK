@@ -222,6 +222,8 @@ class ScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/31_typing_he.png")
         compose.onNode(androidx.compose.ui.test.hasSetTextAction()).assertIsDisplayed()
     }
+    @Test @Config(qualifiers = "w412dp-h915dp-xxhdpi") fun game_progress_tall() { seedDaily(someGuesses); shot("32_game_tall_he", realWaitMs = 1500) { GameScreen(Mode.DAILY, {}, {}) } }
+    @Test @Config(qualifiers = "w384dp-h854dp-xxhdpi") fun game_progress_free_en() { seedDaily(someGuesses); shot("33_game_en", Language.EN, realWaitMs = 1500) { GameScreen(Mode.DAILY, {}, {}) } }
     @Test fun home_fr() = shot("23_home_fr", Language.FR, realWaitMs = 1200) { HomeScreen({}, {}, {}, {}, {}, {}) }
     @Test fun settings_fr() = shot("24_settings_fr", Language.FR) { SettingsScreen({}) }
     @Test fun game_progress_fr() { seedDaily(someGuesses); shot("25_game_progress_fr", Language.FR) { GameScreen(Mode.DAILY, {}, {}) } }

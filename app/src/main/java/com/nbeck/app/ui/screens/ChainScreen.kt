@@ -282,7 +282,7 @@ fun ChainScreen(onBack: () -> Unit) {
             if (r.finished) {
                 EndPanel(r, onNew = vm::newRound, onHome = onBack)
             } else {
-                SearchBar(query = ui.query, suggestions = ui.suggestions, onQuery = vm::onQuery, onPick = vm::guess, modifier = Modifier.weight(1f, fill = false))
+                SearchBar(query = ui.query, suggestions = ui.suggestions, onQuery = vm::onQuery, onPick = vm::guess, modifier = if (ui.query.isNotBlank()) Modifier.weight(1f, fill = false) else Modifier)
             }
         }
         if (ui.round?.won == true && ui.endedLive) {

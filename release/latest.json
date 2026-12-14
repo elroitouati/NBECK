@@ -1,14 +1,14 @@
 {
- "versionCode": 25,
- "versionName": "2.5.2",
+ "versionCode": 26,
+ "versionName": "2.5.3",
  "apk": "https://raw.githubusercontent.com/elroitouati/NBECK/HEAD/release/DNBA.apk",
  "notesHe": [
-  "טבלת הדיביז'נים: כשמנחשים את הקבוצה הנכונה, כל שאר הקבוצות מתעמעמות – גם אלה מאותו דיביז'ן – ורק הקבוצה הנכונה נשארת מודגשת"
+  "מסך המשחק בלי המקלדת ממלא את כל המסך: אין יותר רווח ריק למטה, וכל 8 שורות הניחוש מוצגות (הבאות בעמעום)"
  ],
  "notesEn": [
-  "Divisions board: once you guess the right team, every other team dims – even in the same division – and only the right team stays lit"
+  "The game screen fills the whole screen with the keyboard closed: no more empty gap at the bottom, and all 8 guess rows are shown (upcoming ones faded)"
  ],
  "notesFr": [
-  "Tableau des divisions : dès que tu trouves la bonne équipe, toutes les autres s'assombrissent – même dans la même division – et seule la bonne reste en évidence"
+  "L'écran de jeu remplit tout l'écran clavier fermé : plus de vide en bas, et les 8 lignes d'essai sont affichées (les suivantes estompées)"
  ]
 }

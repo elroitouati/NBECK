@@ -199,7 +199,9 @@ fun GameScreen(mode: Mode, onBack: () -> Unit, onHome: () -> Unit, date: java.ti
                     suggestions = ui.suggestions,
                     onQuery = vm::onQuery,
                     onPick = vm::guess,
-                    modifier = Modifier.weight(1f, fill = false),
+                    // Only while suggestions are open does the bar share the height with the table
+                    // (so the field can't be pushed under the keyboard); otherwise the table gets it all.
+                    modifier = if (ui.query.isNotBlank()) Modifier.weight(1f, fill = false) else Modifier,
                 )
             }
         }
@@ -274,17 +276,47 @@ private fun GuessTable(ui: GameUi, modifier: Modifier, onFlip: (Mark) -> Unit) {
         if (ui.guesses.isEmpty() && !ui.loading) {
             EmptyHint(Modifier.weight(1f))
         } else {
-            LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+            LazyColumn(
+                state = listState,
+                verticalArrangement = if (ui.finished) Arrangement.spacedBy(6.dp) else FillRows,
+                modifier = Modifier.weight(1f),
+            ) {
                 itemsIndexed(ui.guesses, key = { _, p -> "${ui.gameKey}-${p.id}" }) { i, p ->
                     GuessRow(p, ui.results[i], ui, animate = i == ui.animateRow, onFlip = onFlip)
                 }
-                if (!ui.finished) item(key = "next-${ui.gameKey}") { GhostRow(ui.guessCount + 1) }
+                // Every row still to play is on the board (the next one bright, the rest faded), so
+                // the table fills the screen instead of leaving a hole above the bottom panel.
+                if (!ui.finished) {
+                    for (n in ui.guessCount + 1..MAX_GUESSES) {
+                        item(key = "next-${ui.gameKey}-$n") {
+                            GhostRow(n, Modifier.alpha(if (n == ui.guessCount + 1) 1f else 0.45f))
+                        }
+                    }
+                }
             }
         }
     }
 }
 
 private val NAME_COL = 50.dp
+
+/**
+ * Rows 6dp apart; when the screen has room to spare the gaps grow a little (up to 22dp) and the
+ * block is centered, so a tall phone shows no empty band. Too little room: the list scrolls.
+ */
+private val FillRows = object : Arrangement.Vertical {
+    override val spacing = 6.dp
+    override fun androidx.compose.ui.unit.Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        val n = sizes.size
+        if (n == 0) return
+        val min = 6.dp.roundToPx()
+        val content = sizes.sum()
+        val extra = (totalSize - content - min * (n - 1)).coerceAtLeast(0)
+        val gap = min + if (n > 1) (extra / (n - 1)).coerceAtMost(22.dp.roundToPx() - min) else 0
+        var y = ((totalSize - content - gap * (n - 1)) / 2).coerceAtLeast(0)
+        sizes.forEachIndexed { i, h -> outPositions[i] = y; y += h + gap }
+    }
+}
 
 @Composable
 private fun GuessRow(p: Player, r: GuessResult, ui: GameUi, animate: Boolean, onFlip: (Mark) -> Unit) {
@@ -315,9 +347,9 @@ private fun GuessRow(p: Player, r: GuessResult, ui: GameUi, animate: Boolean, on
 }
 
 @Composable
-private fun GhostRow(n: Int) {
+private fun GhostRow(n: Int, modifier: Modifier = Modifier) {
     val c = nb
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(NAME_COL), contentAlignment = Alignment.Center) {
             LedText("$n", style = Type.led.copy(fontSize = 18.sp, lineHeight = 20.sp), color = c.text3)
         }

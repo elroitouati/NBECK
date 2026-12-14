@@ -21,8 +21,8 @@ android {
         applicationId = "com.nbeck.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 25
-        versionName = "2.5.2"
+        versionCode = 26
+        versionName = "2.5.3"
     }
 
     signingConfigs {
