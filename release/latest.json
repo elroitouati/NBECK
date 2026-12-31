@@ -1,14 +1,14 @@
 {
- "versionCode": 26,
- "versionName": "2.5.3",
+ "versionCode": 27,
+ "versionName": "2.5.4",
  "apk": "https://raw.githubusercontent.com/elroitouati/NBECK/HEAD/release/DNBA.apk",
  "notesHe": [
-  "מסך המשחק בלי המקלדת ממלא את כל המסך: אין יותר רווח ריק למטה, וכל 8 שורות הניחוש מוצגות (הבאות בעמעום)"
+  "שרשרת שחקנים קלה יותר: רק שחקנים מוכרים שמשחקים העונה, ותמיד יש כמה פתרונות דרך שחקנים מוכרים"
  ],
  "notesEn": [
-  "The game screen fills the whole screen with the keyboard closed: no more empty gap at the bottom, and all 8 guess rows are shown (upcoming ones faded)"
+  "Players Chain is easier: only familiar players who are playing this season, always with several solutions through familiar players"
  ],
  "notesFr": [
-  "L'écran de jeu remplit tout l'écran clavier fermé : plus de vide en bas, et les 8 lignes d'essai sont affichées (les suivantes estompées)"
+  "Chaîne de joueurs plus facile : uniquement des joueurs connus qui jouent cette saison, toujours avec plusieurs solutions via des joueurs connus"
  ]
 }

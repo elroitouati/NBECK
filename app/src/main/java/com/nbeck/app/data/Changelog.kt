@@ -20,6 +20,12 @@ data class Release(
 object Changelog {
     val releases: List<Release> = listOf(
         Release(
+            27, "2.5.4", "2026-12-31",
+            he = listOf("שרשרת שחקנים קלה יותר: רק שחקנים מוכרים שמשחקים העונה, ותמיד יש כמה פתרונות דרך שחקנים מוכרים"),
+            en = listOf("Players Chain is easier: only familiar players who are playing this season, always with several solutions through familiar players"),
+            fr = listOf("Chaîne de joueurs plus facile : uniquement des joueurs connus qui jouent cette saison, toujours avec plusieurs solutions via des joueurs connus"),
+        ),
+        Release(
             26, "2.5.3", "2026-12-14",
             he = listOf("מסך המשחק בלי המקלדת ממלא את כל המסך: אין יותר רווח ריק למטה, וכל 8 שורות הניחוש מוצגות (הבאות בעמעום)"),
             en = listOf("The game screen fills the whole screen with the keyboard closed: no more empty gap at the bottom, and all 8 guess rows are shown (upcoming ones faded)"),

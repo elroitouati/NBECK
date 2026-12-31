@@ -116,6 +116,8 @@ class ChainViewModel(app: Application) : AndroidViewModel(app) {
             search = PlayerSearch(players)
             val saved = nb.prefs.chainRound.first()
             val valid = saved?.takeIf { r -> !r.finished && (r.chain + r.puzzle.goalId).all { it in graph.byId } }
+                // A round dealt before the known-players rule and not started yet is swapped for a new one.
+                ?.takeIf { r -> r.attempts > 0 || (r.puzzle.startId in graph.known && r.puzzle.goalId in graph.known) }
             start(valid ?: ChainRound(graph.newPuzzle()))
         }
     }

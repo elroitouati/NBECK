@@ -95,6 +95,28 @@ class ChainTest {
             assertEquals(pz.minBetween, path.size - 2)
             assertTrue(pz.minBetween in 1..2)
             assertFalse(real.areTeammates(pz.startId, pz.goalId))
+            assertTrue(path.all { it in real.known })
         }
+    }
+
+    @Test fun puzzlesUseOnlyKnownPlayers() {
+        val players = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+            .decodeFromString<com.nbeck.app.data.PlayerBundle>(java.io.File("src/main/assets/players.json").readText()).players
+        val real = TeammateGraph(players)
+        val names = real.known.map { real.byId.getValue(it).name }
+        println("KNOWN ${names.size}: ${names.sorted()}")
+        listOf("Kevin Durant", "Dillon Brooks", "LeBron James", "Deni Avdija", "Draymond Green").forEach { assertTrue(it, it in names) }
+        assertFalse("Isaiah Crawford" in names)
+        assertTrue(real.known.all { real.byId.getValue(it).gp > 0 })
+        val rnd = Random(7)
+        repeat(200) { i ->
+            val pz = real.newPuzzle(rnd)
+            assertTrue(pz.startId in real.known && pz.goalId in real.known)
+            if (i < 15) println("PUZZLE " + real.shortestPath(pz.startId, pz.goalId)!!.map { real.byId.getValue(it).name })
+        }
+        // Before anyone has played (start of a season) veterans stand in, so rounds still exist.
+        val preseason = TeammateGraph(players.map { it.copy(gp = 0, ppg = null, rpg = null, apg = null) })
+        assertTrue(preseason.known.size in 60..250)
+        preseason.newPuzzle(rnd)
     }
 }

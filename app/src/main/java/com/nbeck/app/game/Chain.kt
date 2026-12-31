@@ -42,8 +42,31 @@ class TeammateGraph(players: List<Player>) {
         (stints[a].orEmpty() intersect stints[b].orEmpty()).maxWithOrNull(compareBy({ it.first }, { it.second }))
             ?.let { Link(it.first, it.second) }
 
-    /** Shortest chain from [from] to [to], both included (BFS), or null when not connected. */
+    /**
+     * Players a casual fan knows: on the court this season and either productive or long-established
+     * (rookies are out: one team gives them almost no links).
+     * Early in a season, before enough players have stats, veterans stand in.
+     */
+    val known: Set<String> = run {
+        val linked = players.filter { teammates(it.id).isNotEmpty() }
+        linked.filter { it.gp >= MIN_GAMES && seasons(it.id) >= 2 && fame(it) >= MIN_FAME }.takeIf { it.size >= MIN_KNOWN }
+            ?: linked.filter { seasons(it.id) >= 6 }.takeIf { it.size >= MIN_KNOWN }
+            ?: linked
+    }.map { it.id }.toSet()
+
+    private fun seasons(id: String) = stints[id].orEmpty().distinctBy { it.first }.size
+
+    private fun fame(p: Player) =
+        (p.ppg ?: 0.0) + 0.7 * (p.rpg ?: 0.0) + 0.9 * (p.apg ?: 0.0) + 0.8 * seasons(p.id).coerceAtMost(12)
+
+    /** Shortest chain from [from] to [to], both included, or null when not connected. Goes through known players when that's no longer. */
     fun shortestPath(from: String, to: String): List<String>? {
+        val any = path(from, to) { true } ?: return null
+        return path(from, to) { it in known }?.takeIf { it.size == any.size } ?: any
+    }
+
+    /** BFS where every player in between passes [via]. */
+    private fun path(from: String, to: String, via: (String) -> Boolean): List<String>? {
         if (from == to) return listOf(from)
         val prev = HashMap<String, String>()
         val queue = ArrayDeque(listOf(from))
@@ -51,7 +74,7 @@ class TeammateGraph(players: List<Player>) {
         while (queue.isNotEmpty()) {
             val x = queue.removeFirst()
             for (y in teammates(x)) {
-                if (!seen.add(y)) continue
+                if (y != to && !via(y) || !seen.add(y)) continue
                 prev[y] = x
                 if (y == to) return generateSequence(to) { prev[it] }.toList().reversed()
                 queue.addLast(y)
@@ -70,24 +93,37 @@ class TeammateGraph(players: List<Player>) {
         return dist
     }
 
+    /** How many shortest chains (given [dist] from the start) reach [to] through known players only. */
+    private fun knownRoutes(to: String, dist: Map<String, Int>): Int {
+        val d = dist.getValue(to)
+        if (d == 0) return 1
+        return teammates(to).filter { dist[it] == d - 1 && (d == 1 || it in known) }.sumOf { knownRoutes(it, dist) }
+    }
+
     /**
-     * A new round: two players 2 or 3 links apart (1 or 2 players needed in between), so it is
-     * solvable within [CHAIN_ATTEMPTS]. Endpoints prefer players with some history (2+ seasons).
+     * A new round: two [known] players 2 or 3 links apart (1 or 2 players needed in between), so it
+     * is solvable within [CHAIN_ATTEMPTS], with several shortest solutions made only of known players.
      */
     fun newPuzzle(random: Random = Random.Default, avoid: Set<String> = emptySet()): ChainPuzzle {
-        val pool = byId.values.filter { stints[it.id].orEmpty().size >= 2 && teammates(it.id).isNotEmpty() && it.id !in avoid }
-            .ifEmpty { byId.values.filter { teammates(it.id).isNotEmpty() } }
-        repeat(50) {
+        val pool = (known - avoid).ifEmpty { known }.toList()
+        for (minRoutes in listOf(3, 1, 0)) repeat(50) {
             val a = pool[random.nextInt(pool.size)]
-            val dist = distancesFrom(a.id)
-            val wanted = if (random.nextFloat() < 0.4f) 2 else 3
-            val candidates = pool.filter { dist[it.id] == wanted }.ifEmpty { pool.filter { dist[it.id] in 2..3 } }
+            val dist = distancesFrom(a)
+            val wanted = if (random.nextFloat() < 0.65f) 2 else 3
+            val candidates = pool.filter { dist[it] == wanted && knownRoutes(it, dist) >= minRoutes }
+                .ifEmpty { pool.filter { dist[it] in 2..3 && knownRoutes(it, dist) >= minRoutes } }
             if (candidates.isNotEmpty()) {
                 val b = candidates[random.nextInt(candidates.size)]
-                return ChainPuzzle(a.id, b.id, dist.getValue(b.id) - 1)
+                return ChainPuzzle(a, b, dist.getValue(b) - 1)
             }
         }
         error("no puzzle found")
+    }
+
+    private companion object {
+        const val MIN_GAMES = 3
+        const val MIN_FAME = 20.0
+        const val MIN_KNOWN = 60
     }
 }
 
